@@ -1,0 +1,6 @@
+.thin-scroll::-webkit-scrollbar{height:8px;width:8px}
+.thin-scroll::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px}
+thead th{position:sticky;top:0;z-index:1;background-color:#f8fafc;box-shadow:0 1px 0 #e2e8f0}
+input[type=number]::-webkit-inner-spin-button{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin .8s linear infinite}
