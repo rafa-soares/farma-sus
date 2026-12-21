@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FarmaSUS — Distribuidora Central</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+      colors: { brand: { 50:'#effcf9',100:'#d3f8f0',200:'#a8efe2',300:'#72e0cf',400:'#3ac9b8',500:'#1aae9f',600:'#10897f',700:'#126e68',800:'#145856',900:'#154947' } }
+    } }
+  };
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+<div class="flex h-screen overflow-hidden">
+
+  <div id="overlay" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden"></div>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-64 shrink-0 -translate-x-full lg:translate-x-0 transition-transform bg-white border-r border-slate-200 flex flex-col">
+    <!-- Logo: clique volta para a página institucional -->
+    <div id="logo-slot" class="h-16 px-5 flex items-center border-b border-slate-100">
+      <a href="index.html" aria-label="FarmaSUS — voltar ao site" title="Voltar ao site" class="flex items-center gap-2.5">
+        <span class="h-[38px] w-[38px] rounded-xl bg-brand-600 grid place-items-center text-white shadow-sm">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g transform="rotate(-45 12 12)"><rect x="2.5" y="7.5" width="19" height="9" rx="4.5"/><path d="M12 7.5h5a4.5 4.5 0 010 9h-5z" fill="currentColor"/></g></svg>
+        </span>
+        <span class="font-bold text-slate-900 text-[1.15rem] leading-[1.1]">Farma<span class="text-brand-600">SUS</span></span>
+      </a>
+    </div>
+
+    <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+      <p class="px-3 pt-2 pb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Menu</p>
+      <button data-act="nav" data-view="visao" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg>Visão Geral
+      </button>
+      <button id="nav-grupo" data-act="grupo" aria-expanded="false" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition text-slate-600 hover:bg-slate-50">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></svg><span class="flex-1 text-left">Plano de Distribuição</span>
+        <svg id="grupo-seta" class="h-4 w-4 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div id="grupo-sub" class="hidden space-y-1">
+        <button data-act="nav" data-view="plano" data-sub="1" class="nav-btn w-full text-left pl-11 pr-3 py-2 rounded-lg text-sm font-medium transition">Transferência - Distribuidora Central</button>
+        <button data-act="nav" data-view="unidades" data-sub="1" class="nav-btn w-full text-left pl-11 pr-3 py-2 rounded-lg text-sm font-medium transition">Transferência - Unidades de Saúde</button>
+      </div>
+      <button data-act="nav" data-view="saz" class="nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition">
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Análise de Sazonalidade
+      </button>
+    </nav>
+
+    <div class="p-4 border-t border-slate-100 text-xs text-slate-500 space-y-2">
+      <div id="modo-badge" class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full bg-slate-100 font-medium"></div>
+      <button id="btn-reiniciar" data-act="reiniciar" class="hidden block text-brand-700 hover:underline">Reiniciar simulação</button>
+    </div>
+  </aside>
+
+  <!-- ================= CONTEÚDO ================= -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Barra de simulação -->
+    <header class="bg-white border-b border-slate-200 px-4 lg:px-6 py-3 flex flex-wrap items-center gap-3">
+      <button id="btn-menu" class="lg:hidden p-2 -ml-2 rounded-lg hover:bg-slate-100" aria-label="Abrir menu">
+        <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <h1 id="titulo-view" class="text-lg font-semibold text-slate-900 mr-auto">Visão Geral</h1>
+
+      <div class="flex items-center gap-2 px-3 py-2 rounded-lg bg-brand-50 text-brand-800 text-sm font-medium ring-1 ring-brand-100" title="Data simulada do sistema">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        <span class="text-brand-600 font-normal hidden sm:inline">Data simulada:</span>
+        <input id="data-input" type="date" aria-label="Data simulada" class="bg-white rounded-md px-2 py-1 text-sm font-semibold text-brand-800 ring-1 ring-brand-200 focus:ring-2 focus:ring-brand-500 outline-none cursor-pointer">
+        <span id="data-sim" class="text-brand-600 font-normal hidden md:inline"></span>
+      </div>
+      <button id="btn-atualizar" data-act="atualizar" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold ring-1 ring-slate-200 transition flex items-center gap-2">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-3-6.7M21 4v5h-5"/></svg>Atualizar Dados
+      </button>
+    </header>
+
+    <main class="flex-1 overflow-y-auto thin-scroll p-4 lg:p-6 space-y-6">
+
+      <!-- KPIs -->
+      <section id="kpis" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></section>
+
+      <!-- ===== VISÃO GERAL ===== -->
+      <section id="view-visao" class="view space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm">
+          <div class="p-5 border-b border-slate-100">
+            <h2 class="font-semibold text-slate-900">Consolidado por medicamento</h2>
+            <p class="text-sm text-slate-500">Compara o que a rede precisa receber com o saldo disponível na central. Quando falta saldo, os envios mais urgentes são atendidos primeiro.</p>
+          </div>
+          <div class="overflow-x-auto thin-scroll">
+            <table class="min-w-[800px] w-full text-sm">
+              <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <tr>
+                  <th class="text-left font-semibold px-4 py-3">Medicamento</th>
+                  <th class="text-right font-semibold px-4 py-3">Saldo na Central</th>
+                  <th class="text-right font-semibold px-4 py-3">Necessidade da Rede</th>
+                  <th class="text-right font-semibold px-4 py-3">Envio Planejado</th>
+                  <th class="text-right font-semibold px-4 py-3">Saldo após Envio</th>
+                  <th class="text-left font-semibold px-4 py-3">Situação</th>
+                </tr>
+              </thead>
+              <tbody id="plano-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== PLANO DE DISTRIBUIÇÃO ===== -->
+      <section id="view-plano" class="view hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm">
+          <div class="p-4 lg:p-5 flex flex-wrap items-center gap-3 border-b border-slate-100">
+            <div class="mr-auto">
+              <h2 class="font-semibold text-slate-900">Transferência de Distribuidora Central para Unidades de Saúde</h2>
+              <p class="text-sm text-slate-500">A quantidade de medicamento a enviar é um valor sugerido, calculado com base no consumo.<br>Se necessário, ajuste a quantidade a enviar.</p>
+            </div>
+            <input id="busca" type="search" placeholder="Buscar unidade ou medicamento…" class="w-full sm:w-64 px-3 py-2 text-sm rounded-lg ring-1 ring-slate-200 focus:ring-2 focus:ring-brand-500 outline-none">
+            <select id="filtro" class="px-3 py-2 text-sm rounded-lg ring-1 ring-slate-200 bg-white focus:ring-2 focus:ring-brand-500 outline-none">
+              <option value="hoje">Envio Imediato</option>
+              <option value="atencao">Estoque Baixo</option>
+              <option value="normal">Abastecimento Normal</option>
+              <option value="todos">Todos os itens</option>
+            </select>
+            <button id="btn-aprovar" data-act="aprovar-todos" class="px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white text-sm font-semibold shadow-sm transition">Aprovar e Enviar Todos</button>
+          </div>
+          <div class="overflow-auto thin-scroll max-h-[62vh]">
+            <table class="min-w-[1100px] w-full text-sm">
+              <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                <tr>
+                  <th class="text-left font-semibold px-4 py-3">Situação</th>
+                  <th class="text-left font-semibold px-4 py-3">Unidade de Saúde</th>
+                  <th class="text-left font-semibold px-4 py-3">Medicamento e Validade</th>
+                  <th class="text-right font-semibold px-4 py-3">Estoque Atual</th>
+                  <th class="text-right font-semibold px-4 py-3">Consumo Médio / Dia</th>
+                  <th class="text-left font-semibold px-4 py-3">Acaba em</th>
+                  <th class="text-left font-semibold px-4 py-3">Quantidade a Enviar</th>
+                  <th class="text-center font-semibold px-4 py-3">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+          <div id="tabela-rodape" class="px-5 py-3 text-xs text-slate-500 border-t border-slate-100"></div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h2 class="font-semibold text-slate-900">Romaneios por unidade de destino</h2>
+              <p class="text-sm text-slate-500">Tudo o que sai hoje para cada unidade, pronto para despachar de uma vez.</p>
+            </div>
+          </div>
+          <div id="romaneios" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+        </div>
+
+        <div>
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <h2 class="font-semibold text-slate-900">Últimos despachos</h2>
+            <p class="text-sm text-slate-500 mb-4">Envios e transferências registrados.</p>
+            <div id="despachos-lista" class="space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== SAZONALIDADE ===== -->
+      <section id="view-saz" class="view hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <div class="mr-auto">
+              <h2 class="font-semibold text-slate-900">Consumo histórico × projeção de demanda</h2>
+              <p class="text-sm text-slate-500">Consumo mensal da rede inteira. A linha tracejada projeta os próximos meses a partir do ritmo recente.</p>
+            </div>
+            <label class="text-sm text-slate-600 flex items-center gap-2">Medicamento
+              <select id="saz-med" class="px-3 py-2 text-sm rounded-lg ring-1 ring-slate-200 bg-white focus:ring-2 focus:ring-brand-500 outline-none"></select>
+            </label>
+          </div>
+          <div id="saz-cards" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 mb-5"></div>
+          <div class="relative h-80"><canvas id="saz-chart"></canvas></div>
+        </div>
+        <div class="grid gap-6 lg:grid-cols-5">
+          <div class="lg:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <h3 class="font-semibold text-slate-900">Intensidade sazonal por mês</h3>
+            <p class="text-sm text-slate-500 mb-4">Acima de 1,00 o consumo sobe em relação à média do ano.</p>
+            <div id="saz-strip" class="grid grid-cols-6 sm:grid-cols-12 gap-2"></div>
+          </div>
+          <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <h3 class="font-semibold text-slate-900">O que isso significa</h3>
+            <div id="saz-insight" class="mt-3 text-sm text-slate-600 space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== UNIDADES ===== -->
+      <section id="view-unidades" class="view hidden space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+          <div class="flex flex-wrap items-center gap-3 mb-4">
+            <div class="mr-auto">
+              <h2 class="font-semibold text-slate-900">Oportunidades de transferência</h2>
+              <p class="text-sm text-slate-500">Unidades com sobra (ou lote perto de vencer) que podem abastecer quem está precisando, sem gastar saldo da central.</p>
+            </div>
+            <button data-act="transfer-novo" class="px-4 py-2 rounded-lg bg-white hover:bg-slate-50 text-brand-700 text-sm font-semibold ring-1 ring-brand-200 transition">Nova transferência</button>
+          </div>
+          <div id="ops" class="grid gap-3 lg:grid-cols-2"></div>
+        </div>
+
+        <div>
+          <div id="tabs-tipo" class="flex flex-wrap gap-2 mb-4"></div>
+          <div id="unidades-grid" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Modal -->
+<div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="modal-bg" class="absolute inset-0 bg-slate-900/50"></div>
+  <div id="modal-box" class="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg max-h-[90vh] overflow-auto thin-scroll"></div>
+</div>
+<!-- Toasts -->
+<div id="toasts" class="fixed bottom-4 right-4 z-[60] space-y-2 w-[calc(100%-2rem)] sm:w-96"></div>
+
+<!-- Alertas de estoque por e-mail (botão flutuante + janela suspensa) -->
+<button id="alerta-btn" type="button" data-act="alerta-toggle" class="alerta-btn" aria-expanded="false" aria-controls="alerta-pop">
+  <svg class="alerta-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 003.4 0"/></svg><span>Alertas por e-mail</span>
+</button>
+<section id="alerta-pop" class="alerta-pop" role="dialog" aria-labelledby="alerta-titulo" aria-hidden="true">
+  <header class="alerta-head">
+    <div class="alerta-head-ico"><svg class="alerta-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 003.4 0"/></svg></div>
+    <h2 id="alerta-titulo" class="alerta-titulo">Receber alertas de estoque</h2>
+    <button type="button" data-act="alerta-fechar" class="alerta-min" aria-label="Minimizar janela">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+  </header>
+  <form id="alerta-form" class="alerta-corpo" novalidate>
+    <p class="alerta-desc">Você receberá um e-mail com a relação de medicamentos em falta e sem estoque na rede. O aviso fica ativo enquanto esta página estiver aberta.</p>
+    <p id="alerta-ativo" class="alerta-ativo" hidden></p>
+    <label for="alerta-email" class="alerta-label">E-mail (somente Gmail)</label>
+    <input id="alerta-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="exemplo@gmail.com" class="alerta-input" aria-describedby="alerta-msg">
+    <p id="alerta-msg" class="alerta-msg" role="status" aria-live="polite"></p>
+    <button id="alerta-enviar" type="submit" class="alerta-enviar">Receber alerta</button>
+  </form>
+</section>
+
+<script src="js/api.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
