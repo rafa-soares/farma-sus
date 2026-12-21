@@ -307,7 +307,7 @@ function renderRomaneios() {
     return `<div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col">
       <div class="flex items-start justify-between gap-2"><div><div class="font-semibold text-slate-900">${esc(u.nome)}</div><div class="mt-1">${tipoChip(u.tipo)}</div></div>${badge(S.uStats[id].pior)}</div>
       <ul class="mt-4 space-y-2 text-sm flex-1">${its.map(l => `<li class="flex justify-between gap-3"><span class="text-slate-600 truncate">${esc(l.med.nome)}</span><span class="tabular-nums font-semibold text-slate-900 whitespace-nowrap">${fmtN(qtdFinal(l))} <span class="text-xs font-normal text-slate-400">${esc(l.med.un)}</span></span></li>`).join('')}</ul>
-      <button data-act="enviar-romaneio" data-uid="${esc(id)}" class="mt-4 w-full px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition">Enviar romaneio (${its.length} ${its.length > 1 ? 'itens' : 'item'})</button></div>`;
+      <button data-act="enviar-romaneio" data-uid="${esc(id)}" class="mt-4 w-full px-4 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold transition">Enviar Romaneio (${its.length} ${its.length > 1 ? 'itens' : 'item'})</button></div>`;
   }).join('') : '<div class="md:col-span-2 xl:col-span-3 bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center text-slate-500">Nenhum envio pendente. Toda a rede está dentro da cobertura planejada.</div>';
 }
 
