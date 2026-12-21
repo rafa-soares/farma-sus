@@ -1,0 +1,206 @@
+{
+  "name": "FarmaSUS - Alerta de estoque",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "farmasus/alerta-email",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://hackathon-techgirls-github.vkd2ex.easypanel.host"
+        }
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -384,
+        0
+      ],
+      "id": "b96eb8bc-1488-4944-b0e4-ab896e6686a7",
+      "name": "Webhook",
+      "webhookId": "ffbce0db-7f48-499a-bfe7-4a1a699f10ff"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "771d8ece-b80a-4a94-bd0b-e05c6a3a00c3",
+              "leftValue": "={{ $json.body.email }}",
+              "rightValue": "@gmail.com",
+              "operator": {
+                "type": "string",
+                "operation": "endsWith"
+              }
+            },
+            {
+              "id": "6203a50d-4e61-400a-b8b0-c2a0eba09cee",
+              "leftValue": "={{ $json.body.medicamentos.length }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -160,
+        0
+      ],
+      "id": "42f37d14-e9e1-4a00-9ac6-d5242e6f437c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "const { email, data_simulada, medicamentos } = $input.first().json.body;\n\nconst esc = s => String(s).replace(/[&<>\"']/g, c => ({\n  '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;'\n}[c]));\n\nconst linhas = medicamentos.map(m =>\n  `<tr><td>${esc(m.unidade)}</td><td>${esc(m.medicamento)}</td><td style=\"text-align:right\">${Number(m.estoque_atual)}</td></tr>`\n).join('');\n\nconst html = `<h3>FarmaSUS: medicamentos sem estoque</h3>\n<p>Data da simulação: ${esc(data_simulada)}</p>\n<table border=\"1\" cellpadding=\"6\" cellspacing=\"0\">\n  <tr><th>Unidade</th><th>Medicamento</th><th>Estoque</th></tr>\n  ${linhas}\n</table>`;\n\nreturn [{ json: {\n  email,\n  assunto: `FarmaSUS: ${medicamentos.length} item(ns) sem estoque`,\n  html\n} }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        80,
+        -112
+      ],
+      "id": "39f2b5ab-dda4-4033-9ed4-49d496fd67e7",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "={{ $json.assunto }}",
+        "message": "={{ $json.html }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        -112
+      ],
+      "id": "413a90c9-991e-4513-8961-476774875bd1",
+      "name": "Send a message",
+      "webhookId": "00da9d72-6144-44c3-961a-de13f2bbc2f5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "kDK9JeC8Uuf7wZKN",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"ok\": true}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        496,
+        -112
+      ],
+      "id": "034518da-990f-4efb-b134-0f9a4ad79a33",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"ok\": false}",
+        "options": {
+          "responseCode": 400
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        80,
+        96
+      ],
+      "id": "b120dc9f-9dfd-4c16-aaac-e33f4e36b770",
+      "name": "Respond to Webhook1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "saveDataSuccessExecution": "none",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "96b7dc98-bdac-4c33-ad04-89c9454ae854",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "85a99f219949e5db83004faaa9e7872989aa9a3100c87d5ce356bcb9d0795be1"
+  },
+  "id": "7VgEAIsfA411RKMR",
+  "tags": []
+}

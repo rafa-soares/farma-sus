@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FarmaSUS — Conheça o sistema</title>
+<meta name="description" content="FarmaSUS: sistema de gestão e distribuição de medicamentos da Distribuidora Central para as unidades de saúde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--b50:#effcf9;--b100:#d3f8f0;--b200:#a8efe2;--b400:#3ac9b8;--b500:#1aae9f;--b600:#10897f;--b700:#126e68;--b900:#154947;--s900:#0f172a;--s600:#475569;--s500:#64748b;--s200:#e2e8f0;--s50:#f8fafc}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#1e293b;background:var(--s50);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 1.25rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.5rem;border-radius:9999px;font-weight:600;font-size:.95rem;border:2px solid var(--b600);background:var(--b600);color:#fff;transition:.15s;cursor:pointer}
+.btn:hover{background:var(--b700);border-color:var(--b700)}
+.btn.out{background:transparent;color:var(--b700)}.btn.out:hover{background:var(--b50)}
+:focus-visible{outline:2px solid var(--b500);outline-offset:2px}
+/* topo */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--s200)}
+header .wrap{display:flex;align-items:center;gap:1.5rem;height:64px}
+.logo{display:flex;align-items:center;gap:.65rem;margin-right:auto}
+.logo i{width:38px;height:38px;border-radius:12px;background:var(--b600);color:#fff;display:grid;place-items:center;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.logo b{font-size:1.15rem;color:var(--s900);display:block;line-height:1.1}.logo b span{color:var(--b600)}
+.logo small{font-size:.68rem;color:var(--s500);display:block}
+nav{display:flex;gap:1.5rem;font-size:.9rem;font-weight:500;color:var(--s600)}
+nav a:hover{color:var(--b600)}
+#menu{display:none;background:none;border:0;padding:.4rem;cursor:pointer;color:var(--s900)}
+@media(max-width:860px){#menu{display:block}header .btn{display:none}
+ nav{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:#fff;border-bottom:1px solid var(--s200);padding:.5rem 1.25rem}
+ nav.open{display:flex}nav a{padding:.75rem 0;border-bottom:1px solid var(--s50)}}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--b50),#fff);overflow:hidden}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;align-items:stretch}
+.hero img{width:100%;height:100%;min-height:440px;max-height:640px;object-fit:cover;object-position:center 30%;display:block;border-radius:0 2rem 2rem 0;box-shadow:0 25px 50px -12px rgba(16,137,127,.35)}
+.hero .txt{align-self:center;padding:3rem max(1.25rem,calc((100vw - 1120px)/2)) 3rem 3.5rem}
+.tag{display:inline-block;padding:.3rem .8rem;border-radius:9999px;background:var(--b100);color:var(--b700);font-size:.78rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.12;color:var(--s900);font-weight:800;margin:.9rem 0 1rem}
+h1 em{font-style:normal;color:var(--b600)}
+.lead{color:var(--s600);font-size:1.05rem;max-width:34rem}
+.cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hero img{min-height:0;height:auto;max-height:none;aspect-ratio:3/2;border-radius:0 0 1.5rem 1.5rem}.hero .txt{padding:2rem 1.25rem}}
+/* seções */
+section{padding:4.5rem 0}
+h2{font-size:clamp(1.6rem,3vw,2.2rem);color:var(--s900);font-weight:700;line-height:1.2}
+.bar{width:64px;height:4px;border-radius:4px;background:var(--b500);margin:1rem 0 1.25rem}
+.sub{color:var(--s600);max-width:40rem}
+.center{text-align:center}.center .bar{margin-inline:auto}.center .sub{margin-inline:auto}
+.about .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:3rem;align-items:center}
+.about p+p{margin-top:.9rem;color:var(--s600)}
+@media(max-width:860px){.about .wrap{grid-template-columns:1fr}}
+/* carrossel */
+.car{position:relative;min-width:0}
+.track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:.5rem .25rem}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 calc(50% - .5rem);scroll-snap-align:start;background:#fff;border:2px solid var(--b200);border-radius:1rem;padding:.75rem;text-align:center;box-shadow:0 0 18px rgba(58,201,184,.25)}
+.card img{width:100%;aspect-ratio:1;border-radius:.75rem;display:block;margin-top:.5rem}
+.card b{display:block;font-size:.9rem;color:var(--s900)}.card span{font-size:.75rem;color:var(--s500)}
+.arr{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;border-radius:8px;background:var(--b600);color:#fff;cursor:pointer;display:grid;place-items:center;z-index:2;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.arr:hover{background:var(--b700)}.arr.l{left:-12px}.arr.r{right:-12px}
+@media(max-width:520px){.card{flex-basis:80%}}
+/* funcionalidades */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem;margin-top:2.5rem;text-align:left}
+.f{background:#fff;border:1px solid var(--s200);border-radius:1rem;padding:1.5rem;transition:.2s}
+.f:hover{transform:translateY(-4px);box-shadow:0 12px 24px -8px rgba(16,137,127,.25);border-color:var(--b200)}
+.f i{width:46px;height:46px;border-radius:12px;background:var(--b50);color:var(--b600);display:grid;place-items:center;margin-bottom:1rem;box-shadow:inset 0 0 0 1px var(--b100)}
+.f h3{font-size:1.05rem;color:var(--s900);margin-bottom:.35rem}.f p{font-size:.92rem;color:var(--s600)}
+.f svg,.logo svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sem{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.7rem}
+.sem u{text-decoration:none;font-size:.72rem;font-weight:600;padding:.15rem .6rem;border-radius:9999px}
+.r1{background:#fef2f2;color:#b91c1c}.r2{background:#fffbeb;color:#b45309}.r3{background:#ecfdf5;color:#047857}
+/* passos */
+.steps{background:#fff}
+.tl{max-width:760px;margin:2.5rem auto 0;position:relative;padding-left:3.5rem}
+.tl:before{content:"";position:absolute;left:21px;top:8px;bottom:8px;width:2px;background:var(--b200)}
+.st{position:relative;padding-bottom:2rem}.st:last-child{padding-bottom:0}
+.st i{position:absolute;left:-3.5rem;top:0;width:44px;height:44px;border-radius:50%;background:var(--b600);color:#fff;font-style:normal;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 6px var(--b50)}
+.st h3{color:var(--s900);font-size:1.1rem}.st p{color:var(--s600);font-size:.95rem}
+/* números */
+.end{background:var(--b50)}
+footer{background:var(--s900);color:#94a3b8;font-size:.85rem;padding:2rem 0;text-align:center}
+footer .made{margin-top:.35rem}
+footer .in{display:inline-grid;place-items:center;width:40px;height:40px;margin-top:.9rem;border-radius:50%;color:#cbd5e1;transition:.15s}
+footer .in:hover{background:var(--b600);color:#fff}
+/* revelar ao rolar */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a href="#inicio" class="logo" aria-label="FarmaSUS">
+   <i><svg viewBox="0 0 24 24" style="stroke-width:2"><g transform="rotate(-45 12 12)"><rect x="2.5" y="7.5" width="19" height="9" rx="4.5"/><path d="M12 7.5h5a4.5 4.5 0 010 9h-5z" fill="currentColor"/></g></svg></i>
+   <span><b>Farma<span>SUS</span></b></span>
+  </a>
+  <nav id="nav"><a href="#inicio">Início</a><a href="#problema">O problema</a><a href="#sobre">Sobre</a><a href="#recursos">Funcionalidades</a><a href="#como">Como funciona</a></nav>
+  <a class="btn" href="sistema.html">Acessar o sistema</a>
+  <button id="menu" aria-label="Abrir menu" aria-expanded="false"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="inicio" style="padding:0">
+  <img src="img/profissionais.jpg" alt="Três profissionais de saúde conversando sobre o abastecimento de medicamentos" width="1254" height="744">
+  <div class="txt rv">
+   <span class="tag">Gestão de medicamentos do SUS</span>
+   <h1>O remédio certo, na unidade <em>certa</em>, no tempo certo</h1>
+   <p class="lead">O FarmaSUS acompanha o estoque de cada unidade de saúde, antecipa a demanda e organiza a distribuição a partir da Distribuidora Central.</p>
+   <div class="cta"><a class="btn" href="sistema.html">Acessar o sistema</a><a class="btn out" href="#sobre">Saiba mais ↓</a></div>
+  </div>
+</section>
+
+<section class="problem" id="problema">
+ <div class="wrap center">
+  <div class="rv"><h2>O problema que resolvemos</h2><div class="bar"></div><p class="sub">Na distribuição de medicamentos, a falta de visibilidade custa caro: o remédio sobra em um lugar e falta em outro.</p></div>
+  <div class="grid">
+   <div class="f rv"><i><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9L2.4 18a2 2 0 001.7 3h15.8a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></i><h3>Falta de remédios</h3><p>Muitas vezes só se percebe que o medicamento acabou quando o paciente chega à unidade.</p></div>
+   <div class="f rv"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></i><h3>Desperdício por vencimento</h3><p>Estoque parado em uma unidade pode vencer enquanto outra espera pelo mesmo item.</p></div>
+   <div class="f rv"><i><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i><h3>Planejamento sem dados</h3><p>Sem consumo e sazonalidade à mão, o envio depende de planilhas e da experiência de cada pessoa.</p></div>
+  </div>
+  <p class="sub rv" style="margin-top:2rem"><b style="color:var(--b700)">O FarmaSUS reúne essas informações em um só painel</b> e indica o que enviar, para onde e quando.</p>
+ </div>
+</section>
+
+<section class="about" id="sobre">
+ <div class="wrap">
+  <div class="rv">
+   <h2>O que é o FarmaSUS</h2><div class="bar"></div>
+   <p><b>O FarmaSUS é um painel de abastecimento que mostra, em um só lugar, quanto cada unidade de saúde tem de cada medicamento e por quantos dias o estoque dura.</b></p>
+   <p>Ele cruza o consumo diário, os lotes e a sazonalidade de cada mês para indicar quais unidades precisam de envio imediato, quais estão em atenção e quais estão com o abastecimento normal.</p>
+   <p>Assim a Distribuidora Central decide com dados, evita ruptura e reduz perdas por vencimento.</p>
+   <a class="btn" href="sistema.html" style="margin-top:1.5rem">Ver o painel</a>
+  </div>
+  <div class="car rv">
+   <button class="arr l" aria-label="Anterior" data-d="-1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg></button>
+   <div class="track" id="track" tabindex="0" aria-label="Produtos distribuídos"></div>
+   <button class="arr r" aria-label="Próximo" data-d="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+  </div>
+ </div>
+</section>
+
+<section id="recursos" style="background:#fff">
+ <div class="wrap center">
+  <div class="rv"><h2>O que o sistema faz</h2><div class="bar"></div><p class="sub">Cada módulo do FarmaSUS responde a uma pergunta do dia a dia da distribuição.</p></div>
+  <div class="grid">
+   <div class="f rv"><i><svg viewBox="0 0 24 24"><path d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg></i><h3>Visão Geral</h3><p>Painel com a situação de todas as unidades de saúde, em dias de estoque.</p><div class="sem"><u class="r1">Envio imediato</u><u class="r2">Atenção</u><u class="r3">Normal</u></div></div>
+   <div class="f rv"><i><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></svg></i><h3>Plano de Distribuição</h3><p>Sugere as remessas da Distribuidora Central para cada unidade, com as quantidades calculadas. Você aprova e registra.</p></div>
+   <div class="f rv"><i><svg viewBox="0 0 24 24"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg></i><h3>Transferência entre unidades</h3><p>Identifica unidades com sobra e propõe transferir para quem está com falta, respeitando o estoque mínimo do doador.</p></div>
+   <div class="f rv"><i><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></i><h3>Análise de Sazonalidade</h3><p>Compara o consumo do ano atual com o anterior e destaca meses de alta demanda para cada medicamento.</p></div>
+   <div class="f rv"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></i><h3>Controle de validade</h3><p>Alerta lotes que vencem em até 90 dias e prioriza o envio dos lotes mais próximos do vencimento.</p></div>
+   <div class="f rv"><i><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"/></svg></i><h3>Alertas por e-mail</h3><p>Receba um aviso quando um medicamento ficar sem estoque em alguma unidade.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="steps" id="como">
+ <div class="wrap center">
+  <div class="rv"><h2>Como funciona</h2><div class="bar"></div><p class="sub">Do estoque à entrega, em quatro passos.</p></div>
+  <div class="tl" style="text-align:left">
+   <div class="st rv"><i>1</i><h3>Acompanha o estoque</h3><p>Lê a quantidade, o lote, a validade e o consumo diário de cada medicamento em cada unidade.</p></div>
+   <div class="st rv"><i>2</i><h3>Calcula a cobertura</h3><p>Transforma o estoque em dias restantes, ajustando o consumo pelo fator sazonal do mês.</p></div>
+   <div class="st rv"><i>3</i><h3>Classifica as unidades</h3><p>Separa o que exige envio imediato, o que está em atenção e o que está com abastecimento seguro.</p></div>
+   <div class="st rv"><i>4</i><h3>Sugere e registra</h3><p>Propõe envios e transferências para chegar a 30 dias de cobertura. Depois da sua aprovação, o painel se atualiza.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="end">
+ <div class="wrap center rv">
+  <h2>Pronto para ver o painel?</h2><div class="bar"></div>
+  <p class="sub">Explore o FarmaSUS com a data simulada e veja como a distribuição se ajusta ao longo do tempo.</p>
+  <div class="cta" style="justify-content:center"><a class="btn" href="sistema.html">Acessar o sistema</a></div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">
+ <p>FarmaSUS · Sistema de gestão e distribuição de medicamentos</p>
+ <p class="made">Feito com carinho</p>
+ <a class="in" href="https://www.linkedin.com/in/rafasoaresdesa/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 110-4.12 2.06 2.06 0 010 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0z"/></svg></a>
+</div></footer>
+
+<script>
+document.documentElement.classList.add('js');
+var P=[['blister','Comprimidos em blister','Medicamentos orais'],['frasco','Frasco de comprimidos','Uso contínuo'],['xarope','Xarope','Uso pediátrico'],['seringa','Seringa','Material hospitalar'],['mascara','Máscara cirúrgica','Proteção individual'],['termometro','Termômetro digital','Material hospitalar'],['ampolas','Ampolas injetáveis','Medicamentos injetáveis']];
+var tr=document.getElementById('track');
+tr.innerHTML=P.map(function(p){return '<div class="card"><img src="img/produtos/'+p[0]+'.svg" alt="'+p[1]+'" loading="lazy"><b>'+p[1]+'</b><span>'+p[2]+'</span></div>'}).join('');
+document.querySelectorAll('.arr').forEach(function(b){b.onclick=function(){var c=tr.firstElementChild.offsetWidth+16,d=+b.dataset.d,end=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;
+ if(d>0&&end)tr.scrollTo({left:0,behavior:'smooth'});else if(d<0&&tr.scrollLeft<4)tr.scrollTo({left:tr.scrollWidth,behavior:'smooth'});else tr.scrollBy({left:d*c,behavior:'smooth'})}});
+var io=new IntersectionObserver(function(es){es.forEach(function(e,i){if(e.isIntersecting){e.target.style.transitionDelay=(i*80)+'ms';e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+var m=document.getElementById('menu'),n=document.getElementById('nav');
+m.onclick=function(){var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o)};
+n.onclick=function(){n.classList.remove('open');m.setAttribute('aria-expanded',false)};
+</script>
+</body>
+</html>

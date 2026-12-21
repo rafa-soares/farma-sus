@@ -1,0 +1,51 @@
+.thin-scroll::-webkit-scrollbar{height:8px;width:8px}
+.thin-scroll::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px}
+thead th{position:sticky;top:0;z-index:1;background-color:#f8fafc;box-shadow:0 1px 0 #e2e8f0}
+input[type=number]::-webkit-inner-spin-button{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin .8s linear infinite}
+
+/* ===== Alertas de estoque por e-mail =====
+   Mesma paleta do sistema: brand (#10897f), slate, vermelho e verde de status. */
+.alerta-btn{position:fixed;left:1rem;bottom:1rem;z-index:35;display:inline-flex;align-items:center;gap:.5rem;padding:.55rem .9rem;border-radius:9999px;background:#10897f;color:#fff;font-size:.875rem;font-weight:600;line-height:1.25rem;border:0;cursor:pointer;box-shadow:0 10px 15px -3px rgba(15,23,42,.18),0 4px 6px -4px rgba(15,23,42,.18);transition:background-color .15s,transform .15s}
+.alerta-btn:hover{background:#126e68}
+.alerta-btn:focus-visible,.alerta-min:focus-visible,.alerta-enviar:focus-visible{outline:2px solid #1aae9f;outline-offset:2px}
+.alerta-btn[aria-expanded="true"]{background:#126e68}
+.alerta-ico{width:1.125rem;height:1.125rem;flex:none}
+
+.alerta-pop{position:fixed;left:1rem;bottom:4rem;z-index:36;width:min(20rem,calc(100vw - 2rem));background:#fff;border:1px solid #e2e8f0;border-radius:1rem;box-shadow:0 25px 50px -12px rgba(15,23,42,.25);overflow:hidden;
+  opacity:0;visibility:hidden;pointer-events:none;transform:translateY(.5rem);transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}
+.alerta-pop.aberto{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .18s ease,transform .18s ease,visibility 0s}
+.alerta-head{display:flex;align-items:center;gap:.625rem;padding:.875rem 1rem;background:#effcf9;border-bottom:1px solid #d3f8f0}
+.alerta-head-ico{display:grid;place-items:center;flex:none;width:2rem;height:2rem;border-radius:.625rem;background:#d3f8f0;color:#10897f}
+.alerta-titulo{flex:1;min-width:0;margin:0;font-size:.9375rem;font-weight:600;line-height:1.25rem;color:#0f172a}
+.alerta-min{display:grid;place-items:center;flex:none;width:2rem;height:2rem;border:0;border-radius:.5rem;background:transparent;color:#64748b;cursor:pointer;transition:background-color .15s,color .15s}
+.alerta-min:hover{background:#d3f8f0;color:#126e68}
+.alerta-min svg{width:1.25rem;height:1.25rem}
+.alerta-corpo{padding:1rem}
+.alerta-desc{margin:0 0 .875rem;font-size:.875rem;line-height:1.35rem;color:#64748b}
+.alerta-ativo{display:flex;align-items:center;gap:.5rem;margin:0 0 .875rem;padding:.5rem .625rem;border-radius:.5rem;background:#ecfdf5;color:#047857;font-size:.8125rem;font-weight:500;line-height:1.25rem;word-break:break-all}
+.alerta-ativo[hidden]{display:none}
+.alerta-ativo::before{content:"";flex:none;width:.5rem;height:.5rem;border-radius:50%;background:#10b981}
+.alerta-btn.ativo::after{content:"";position:absolute;top:-.1rem;right:-.1rem;width:.75rem;height:.75rem;border-radius:50%;background:#34d399;border:2px solid #fff}
+.alerta-label{display:block;margin-bottom:.25rem;font-size:.875rem;font-weight:500;color:#334155}
+.alerta-input{display:block;width:100%;box-sizing:border-box;padding:.5rem .75rem;border:0;border-radius:.5rem;background:#fff;font:inherit;font-size:.875rem;color:#0f172a;box-shadow:inset 0 0 0 1px #e2e8f0;outline:none;transition:box-shadow .15s}
+.alerta-input::placeholder{color:#94a3b8}
+.alerta-input:focus{box-shadow:inset 0 0 0 2px #1aae9f}
+.alerta-input.invalido{box-shadow:inset 0 0 0 2px #dc2626}
+.alerta-msg{min-height:1.25rem;margin:.5rem 0 .5rem;font-size:.8125rem;line-height:1.25rem}
+.alerta-msg:empty{display:none}
+.alerta-msg.erro{padding:.5rem .625rem;border-radius:.5rem;background:#fef2f2;color:#b91c1c}
+.alerta-msg.ok{padding:.5rem .625rem;border-radius:.5rem;background:#ecfdf5;color:#047857}
+.alerta-enviar{display:block;width:100%;margin-top:.75rem;padding:.5rem 1rem;border:0;border-radius:.5rem;background:#10897f;color:#fff;font:inherit;font-size:.875rem;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(15,23,42,.08);transition:background-color .15s}
+.alerta-msg:not(:empty)+.alerta-enviar{margin-top:0}
+.alerta-enviar:hover{background:#126e68}
+.alerta-enviar:disabled{background:#cbd5e1;color:#fff;cursor:not-allowed}
+.alerta-enviar.carregando::after{content:"";display:inline-block;width:.875rem;height:.875rem;margin-left:.5rem;vertical-align:-.15rem;border:2px solid rgba(255,255,255,.55);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite}
+
+/* Telas grandes: a barra lateral fica fixa à esquerda; o botão fica acima de "Modo demonstração" */
+@media (min-width:1024px){
+  .alerta-btn{bottom:6.5rem;z-index:45}
+  .alerta-pop{bottom:9.5rem;z-index:46}
+}
+@media (prefers-reduced-motion:reduce){.alerta-pop,.alerta-pop.aberto{transition:none}}
