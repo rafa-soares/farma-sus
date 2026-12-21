@@ -12,8 +12,8 @@ const CONFIG = {
   URL_GET_PAINEL:    'https://SEU-N8N.exemplo.com/webhook/farmasus/painel',   // GET  -> devolve o painel completo
   URL_POST_DESPACHO: 'https://SEU-N8N.exemplo.com/webhook/farmasus/despacho', // POST -> envios e transferências
   URL_POST_AVANCAR:  'https://SEU-N8N.exemplo.com/webhook/farmasus/avancar',  // POST -> leva a simulação até a data escolhida e abate o consumo do período
-  URL_POST_ALERTA_EMAIL: 'https://SEU-N8N.exemplo.com/webhook/farmasus/alerta-email', // POST -> solicita o e-mail de alertas de estoque
-  ALERTA_EMAIL_REAL: false, // true = só o alerta de e-mail chama o n8n (mesmo com USAR_MOCK: true); false = alerta apenas simulado
+  URL_POST_ALERTA_EMAIL: 'https://hackathon-techgirls-n8n.vkd2ex.easypanel.host/webhook/farmasus/alerta-email', // POST -> solicita o e-mail de alertas de estoque
+  ALERTA_EMAIL_REAL: true, // true = só o alerta de e-mail chama o n8n (mesmo com USAR_MOCK: true); false = alerta apenas simulado
   HEADERS: { 'Content-Type': 'application/json' }, // adicione aqui um token, se usar autenticação
 
   // Regras de negócio (ajuste conforme a política da distribuidora)
