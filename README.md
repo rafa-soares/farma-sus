@@ -2,7 +2,7 @@
 
 Plataforma web para gestão logística, previsão de demanda e controle de estoque de medicamentos da rede pública de saúde, com redistribuição inteligente entre unidades e alertas automatizados por e-mail.
 
-🔗 **Aplicação em produção / homologação:** [Acessar FarmaSUS](https://easypanel.host)
+🔗 **Aplicação em produção / homologação:** [Acessar FarmaSUS](https://hackathon-techgirls-farma-sus-prod.vkd2ex.easypanel.host/index.html)
 
 ---
 
